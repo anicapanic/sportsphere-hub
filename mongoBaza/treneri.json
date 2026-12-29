@@ -1,0 +1,52 @@
+[
+  {
+    "_id": { "$oid": "7a1b2c3d4e5f60718293a4b7" },
+    "ime": "Jelena",
+    "prezime": "Marković",
+    "objekat": { "$oid": "6a65231419460211de89dd0b" },
+    "sport": "Kosarka",
+    "specijalizacija": "Šut i tehnika",
+    "prosecnaOcena": 4.5,
+    "cenaPoSatu": 1900
+  },
+  {
+    "_id": { "$oid": "7a1b2c3d4e5f60718293a4b6" },
+    "ime": "Marko",
+    "prezime": "Ilić",
+    "objekat": { "$oid": "6a65231419460211de89dd0b" },
+    "sport": "Fudbal",
+    "specijalizacija": "Kondiciona priprema",
+    "prosecnaOcena": 4.8,
+    "cenaPoSatu": 2000
+  },
+  {
+    "_id": { "$oid": "7a1b2c3d4e5f60718293a4b8" },
+    "ime": "Milan",
+    "prezime": "Đorđević",
+    "objekat": { "$oid": "6a636af120a8577f71e1733c" },
+    "sport": "Plivanje",
+    "specijalizacija": "Takmicarski",
+    "prosecnaOcena": 4.7,
+    "cenaPoSatu": 1700
+  },
+  {
+    "_id": { "$oid": "7a1b2c3d4e5f60718293a4b9" },
+    "ime": "Ivana",
+    "prezime": "Popović",
+    "objekat": { "$oid": "6a6518bf614cc13e34b84f18" },
+    "sport": "Rukomet",
+    "specijalizacija": "Taktika i pozicioniranje",
+    "prosecnaOcena": 4.4,
+    "cenaPoSatu": 1600
+  },
+  {
+    "_id": { "$oid": "7a1b2c3d4e5f60718293a4b5" },
+    "ime": "Nikola",
+    "prezime": "Simić",
+    "objekat": { "$oid": "6a651a19614cc13e34b84f38" },
+    "sport": "Tenis",
+    "specijalizacija": "Rad sa početnicima",
+    "prosecnaOcena": 4.6,
+    "cenaPoSatu": 1800
+  }
+]

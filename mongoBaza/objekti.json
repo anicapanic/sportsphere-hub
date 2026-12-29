@@ -1,0 +1,204 @@
+[
+  {
+    "_id": { "$oid": "6a636af120a8577f71e1733c" },
+    "naziv": "Tasmajdan Sportski Centar",
+    "grad": "Beograd",
+    "adresa": "Beogradska 10",
+    "pib": "184659356",
+    "opis": "Bazen na otvorenom i zatvorenom, teretana i pomocni objekti",
+    "status": "odobren",
+    "lajkovi": 0,
+    "dislajkovi": 0,
+    "cenaPoSatu": 400,
+    "radnoVreme": "8:00-22:00",
+    "brojDozvoljenihNepojavljivanja": 3,
+    "sportovi": ["Atletika", "Plivanje", "Boks"],
+    "tereni": [
+      {
+        "naziv": "Bazen napolju",
+        "tip": "otvoreni",
+        "kapacitet": 100,
+        "opisOpreme": "kapica za plivanje",
+        "_id": { "$oid": "6a636af120a8577f71e1733d" }
+      },
+      {
+        "naziv": "Bazen unutra",
+        "tip": "zatvoreni",
+        "kapacitet": 80,
+        "opisOpreme": "kapica za plivanje",
+        "_id": { "$oid": "6a63d1a0b69e76035da5ac05" }
+      },
+      {
+        "naziv": "Teretana",
+        "tip": "zatvoreni",
+        "kapacitet": 50,
+        "opisOpreme": "peskir, patike",
+        "_id": { "$oid": "6a63dc2fb69e76035da5ac86" }
+      }
+    ],
+    "slike": [
+      "1784900337095-741989022.jpg",
+      "1784926194655-3266446",
+      "1784926240233-597240796",
+      "1784926259303-627530291",
+      "1784926853106-42498083"
+    ],
+    "__v": 6
+  },
+  {
+    "_id": { "$oid": "6a6518bf614cc13e34b84f18" },
+    "naziv": "Sumice Sportski Centar",
+    "grad": "Beograd",
+    "adresa": "Ustanicka 150",
+    "pib": "999988887",
+    "status": "odobren",
+    "lajkovi": 0,
+    "dislajkovi": 0,
+    "cenaPoSatu": 300,
+    "radnoVreme": "09:00-21:00",
+    "brojDozvoljenihNepojavljivanja": 0,
+    "sportovi": ["Rukomet"],
+    "slike": ["1785018509293-523573476.jpg"],
+    "tereni": [
+      {
+        "naziv": "Dvorana za takmicenja",
+        "tip": "dvorana",
+        "kapacitet": 200,
+        "opisOpreme": "patike",
+        "_id": { "$oid": "6a65388d204fb2a79de7b9d8" }
+      }
+    ],
+    "__v": 1
+  },
+  {
+    "_id": { "$oid": "6a651a19614cc13e34b84f38" },
+    "naziv": "Banjica Sportski Centar",
+    "grad": "Beograd",
+    "adresa": "Vojvode Stepe 103",
+    "pib": "835471932",
+    "opis": "Bazen i teretana",
+    "status": "odobren",
+    "lajkovi": 4,
+    "dislajkovi": 0,
+    "cenaPoSatu": 350,
+    "radnoVreme": "10:00-20:00",
+    "brojDozvoljenihNepojavljivanja": 2,
+    "sportovi": ["Tenis", "Atletika", "Plivanje", "Boks"],
+    "tereni": [
+      {
+        "naziv": "Bazen napolju",
+        "tip": "otvoreni",
+        "kapacitet": 100,
+        "opisOpreme": "kapa za plivanje",
+        "_id": { "$oid": "6a651a19614cc13e34b84f39" }
+      }
+    ],
+    "slike": ["1785010713826-436035454.jpg"],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a65231419460211de89dd0b" },
+    "naziv": "Sportski centar Vozdovac",
+    "grad": "Beograd",
+    "adresa": "Ustanicka 128",
+    "pib": "123456789",
+    "opis": "Moderan sportski centar sa vise terena i dvorana.",
+    "status": "odobren",
+    "lajkovi": 5,
+    "dislajkovi": 0,
+    "cenaPoSatu": 1500,
+    "radnoVreme": "08:00-22:00",
+    "brojDozvoljenihNepojavljivanja": 3,
+    "sportovi": ["Kosarka", "Fudbal", "Odbojka"],
+    "tereni": [
+      {
+        "naziv": "Teren 1",
+        "tip": "otvoreni",
+        "kapacitet": 10,
+        "opisOpreme": "Lopte, mreze",
+        "_id": { "$oid": "6a65231419460211de89dd0c" }
+      },
+      {
+        "naziv": "Dvorana A",
+        "tip": "dvorana",
+        "kapacitet": 20,
+        "opisOpreme": "Klupe, koseve",
+        "_id": { "$oid": "6a65231419460211de89dd0d" }
+      }
+    ],
+    "slike": ["1785013012337-571026310.jpg"],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a654fed204fb2a79de7bc61" },
+    "naziv": "Sportski centar Arena Plus",
+    "grad": "Beograd",
+    "adresa": "Bulevar Oslobodjenja 125",
+    "pib": "109876543",
+    "opis": "Moderan sportski centar sa terenima za fudbal, tenis i kosarku. Objekat poseduje svu potrebnu opremu i pogodan je za rekreativne i profesionalne treninge.",
+    "status": "odobren",
+    "lajkovi": 0,
+    "dislajkovi": 0,
+    "cenaPoSatu": 2000,
+    "radnoVreme": "08:00-23:00",
+    "brojDozvoljenihNepojavljivanja": 3,
+    "sportovi": ["Fudbal", "Kosarka", "Tenis"],
+    "tereni": [
+      {
+        "naziv": "Fudbalski teren 1",
+        "tip": "otvoreni",
+        "kapacitet": 22,
+        "opisOpreme": "Vestacka trava, reflektori za nocno igranje, golovi i svlacionice.",
+        "_id": { "$oid": "6a654fed204fb2a79de7bc62" }
+      },
+      {
+        "naziv": "Kosarkaska hala",
+        "tip": "dvorana",
+        "kapacitet": 20,
+        "opisOpreme": "Parket, semafor, tribine za gledaoce, svlacionice i tus kabine.",
+        "_id": { "$oid": "6a654fed204fb2a79de7bc63" }
+      },
+      {
+        "naziv": "Teniski teren 1",
+        "tip": "otvoreni",
+        "kapacitet": 4,
+        "opisOpreme": "Sljaka podloga, mreza, reflektori i prostor za odmor.",
+        "_id": { "$oid": "6a654fed204fb2a79de7bc64" }
+      },
+      {
+        "naziv": "Multifunkcionalna sala",
+        "tip": "zatvoreni",
+        "kapacitet": 15,
+        "opisOpreme": "Ogledala, podloga za vezbanje, oprema za funkcionalni trening.",
+        "_id": { "$oid": "6a654fed204fb2a79de7bc65" }
+      }
+    ],
+    "slike": ["1785024493512-588800114.jpg"],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a6560bd57ea3e7380f19bfb" },
+    "naziv": "Nis Centar",
+    "grad": "Nis",
+    "adresa": "Nisavska 9",
+    "pib": "465783457",
+    "status": "odobren",
+    "lajkovi": 0,
+    "dislajkovi": 0,
+    "cenaPoSatu": 0,
+    "radnoVreme": "07:00-21:00",
+    "brojDozvoljenihNepojavljivanja": 0,
+    "sportovi": ["Kosarka"],
+    "slike": [],
+    "tereni": [
+      {
+        "naziv": "Svecana dvorana",
+        "tip": "dvorana",
+        "kapacitet": 200,
+        "opisOpreme": "patike za dvoranu",
+        "_id": { "$oid": "6a6561a257ea3e7380f19c3f" }
+      }
+    ],
+    "__v": 1
+  }
+]

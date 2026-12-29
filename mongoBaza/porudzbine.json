@@ -1,0 +1,90 @@
+[
+  {
+    "_id": { "$oid": "6a6523db19460211de89dd52" },
+    "sportista": "zeljko123",
+    "datum": "2026-07-25",
+    "stavke": [
+      {
+        "oprema": { "$oid": "6a5652adf924c625c89720f4" },
+        "cena": 2800,
+        "kolicina": 1,
+        "_id": { "$oid": "6a6523db19460211de89dd53" }
+      },
+      {
+        "oprema": { "$oid": "6a5652adf924c625c8972102" },
+        "cena": 2800,
+        "kolicina": 1,
+        "_id": { "$oid": "6a6523db19460211de89dd54" }
+      }
+    ],
+    "ukupnaCena": 5600,
+    "status": "otkazano",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a653a65204fb2a79de7ba29" },
+    "sportista": "zeljko123",
+    "datum": "2026-07-25",
+    "stavke": [
+      {
+        "oprema": { "$oid": "6a5652adf924c625c89720f2" },
+        "cena": 1600,
+        "kolicina": 1,
+        "_id": { "$oid": "6a653a65204fb2a79de7ba2a" }
+      },
+      {
+        "oprema": { "$oid": "6a5652adf924c625c89720f9" },
+        "cena": 5400,
+        "kolicina": 1,
+        "_id": { "$oid": "6a653a65204fb2a79de7ba2b" }
+      },
+      {
+        "oprema": { "$oid": "6a6505fa6310d6badbe1df16" },
+        "cena": 5000,
+        "kolicina": 1,
+        "_id": { "$oid": "6a653a65204fb2a79de7ba2c" }
+      }
+    ],
+    "ukupnaCena": 12000,
+    "status": "preuzeto",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a656a7857ea3e7380f19f2e" },
+    "sportista": "dusan123",
+    "datum": "2026-07-26",
+    "stavke": [
+      {
+        "oprema": { "$oid": "6a6505fa6310d6badbe1df16" },
+        "cena": 5000,
+        "kolicina": 1,
+        "_id": { "$oid": "6a656a7857ea3e7380f19f2f" }
+      },
+      {
+        "oprema": { "$oid": "6a65035d6310d6badbe1de85" },
+        "cena": 1500,
+        "kolicina": 1,
+        "_id": { "$oid": "6a656a7857ea3e7380f19f30" }
+      }
+    ],
+    "ukupnaCena": 6500,
+    "status": "otkazano",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a656a8c57ea3e7380f19f37" },
+    "sportista": "dusan123",
+    "datum": "2026-07-26",
+    "stavke": [
+      {
+        "oprema": { "$oid": "6a5652adf924c625c89720eb" },
+        "cena": 4500,
+        "kolicina": 1,
+        "_id": { "$oid": "6a656a8c57ea3e7380f19f38" }
+      }
+    ],
+    "ukupnaCena": 4500,
+    "status": "otkazano",
+    "__v": 0
+  }
+]

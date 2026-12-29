@@ -1,0 +1,62 @@
+[
+  {
+    "_id": { "$oid": "6a653a50204fb2a79de7ba27" },
+    "sportista": "zeljko123",
+    "trener": { "$oid": "7a1b2c3d4e5f60718293a4b9" },
+    "objekat": { "$oid": "6a6518bf614cc13e34b84f18" },
+    "datum": "2026-07-28",
+    "vremeOd": "11:00",
+    "vremeDo": "12:00",
+    "cena": 1600,
+    "status": "zakazan",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a654013204fb2a79de7bb91" },
+    "sportista": "petar123",
+    "trener": { "$oid": "7a1b2c3d4e5f60718293a4b8" },
+    "objekat": { "$oid": "6a636af120a8577f71e1733c" },
+    "datum": "2026-07-29",
+    "vremeOd": "13:00",
+    "vremeDo": "15:00",
+    "cena": 1700,
+    "status": "zakazan",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a6564b457ea3e7380f19dcf" },
+    "sportista": "dusan123",
+    "trener": { "$oid": "7a1b2c3d4e5f60718293a4b7" },
+    "objekat": { "$oid": "6a65231419460211de89dd0b" },
+    "datum": "2026-07-30",
+    "vremeOd": "08:36",
+    "vremeDo": "08:36",
+    "cena": 1900,
+    "status": "zakazan",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a65651e57ea3e7380f19dd2" },
+    "sportista": "dusan123",
+    "trener": { "$oid": "7a1b2c3d4e5f60718293a4b6" },
+    "objekat": { "$oid": "6a65231419460211de89dd0b" },
+    "datum": "2026-07-31",
+    "vremeOd": "14:00",
+    "vremeDo": "15:00",
+    "cena": 2000,
+    "status": "zakazan",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a6567b357ea3e7380f19e02" },
+    "sportista": "dusan123",
+    "trener": { "$oid": "7a1b2c3d4e5f60718293a4b5" },
+    "objekat": { "$oid": "6a651a19614cc13e34b84f38" },
+    "datum": "2026-07-31",
+    "vremeOd": "20:00",
+    "vremeDo": "21:00",
+    "cena": 1800,
+    "status": "zakazan",
+    "__v": 0
+  }
+]

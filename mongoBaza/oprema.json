@@ -1,0 +1,85 @@
+[
+  {
+    "_id": { "$oid": "6a5652adf924c625c89720f2" },
+    "naziv": "Stitnici za cevanice",
+    "sport": "Fudbal",
+    "cena": 1600,
+    "zalihe": 17,
+    "slika": "cevanice.jpg"
+  },
+  {
+    "_id": { "$oid": "6a5652adf924c625c89720ec" },
+    "naziv": "Kosarkaski dres",
+    "sport": "Kosarka",
+    "cena": 3200,
+    "zalihe": 20,
+    "slika": "kosarka_dres.jpg"
+  },
+  {
+    "_id": { "$oid": "6a5652adf924c625c89720ee" },
+    "naziv": "Kosarkaski stitnik za kolena",
+    "sport": "Kosarka",
+    "cena": 1800,
+    "zalihe": 15,
+    "slika": "kosarka_kolena.jpg"
+  },
+  {
+    "_id": { "$oid": "6a5652adf924c625c89720f9" },
+    "naziv": "Teniska torba",
+    "sport": "Tenis",
+    "cena": 5400,
+    "zalihe": 7,
+    "slika": "tenis_torba.jpg"
+  },
+  {
+    "_id": { "$oid": "6a5652adf924c625c89720eb" },
+    "naziv": "Kosarkaska lopta Spalding",
+    "sport": "Kosarka",
+    "cena": 4500,
+    "zalihe": 11,
+    "slika": "kosarka_lopta.jpg"
+  },
+  {
+    "_id": { "$oid": "6a5652adf924c625c89720f4" },
+    "naziv": "Odbojkaski dres",
+    "sport": "Odbojka",
+    "cena": 2800,
+    "zalihe": 16,
+    "slika": "odbojka_dres.jpg"
+  },
+  {
+    "_id": { "$oid": "6a5652adf924c625c8972102" },
+    "naziv": "Peraja za trening",
+    "sport": "Plivanje",
+    "cena": 2800,
+    "zalihe": 12,
+    "slika": "peraja.jpg"
+  },
+  {
+    "_id": { "$oid": "6a65035d6310d6badbe1de85" },
+    "naziv": "Gel za kosu",
+    "sport": "Plivanje",
+    "cena": 1500,
+    "zalihe": 48,
+    "slika": "gel_za_kosu.jpg",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a6505fa6310d6badbe1df16" },
+    "naziv": "Haaland dres",
+    "sport": "Fudbal",
+    "cena": 5000,
+    "zalihe": 1000,
+    "slika": "haaland_shirt.jpg",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a656efc57ea3e7380f19f82" },
+    "naziv": "Lewandowski dres",
+    "sport": "Fudbal",
+    "cena": 4500,
+    "zalihe": 600,
+    "slika": "lewy_shirt.jpg",
+    "__v": 0
+  }
+]

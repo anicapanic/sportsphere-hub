@@ -1,0 +1,32 @@
+[
+  {
+    "_id": { "$oid": "6a653a19204fb2a79de7ba25" },
+    "autor": { "$oid": "6a65165f55d5c55b2e43c240" },
+    "sport": "Rukomet",
+    "grad": "Beograd",
+    "datum": "2026-07-27",
+    "vremeOd": "15:00",
+    "vremeDo": "16:35",
+    "brojIgraca": 1,
+    "status": "zatvoren",
+    "prijavljeni": [
+      { "$oid": "6a65161b55d5c55b2e43c21a" }
+    ],
+    "zahtevi": [],
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a65645057ea3e7380f19dc7" },
+    "autor": { "$oid": "6a655579204fb2a79de7be0f" },
+    "sport": "Kosarka",
+    "grad": "Beograd",
+    "datum": "2026-07-29",
+    "vremeOd": "07:35",
+    "vremeDo": "08:35",
+    "brojIgraca": 3,
+    "status": "aktivan",
+    "prijavljeni": [],
+    "zahtevi": [],
+    "__v": 0
+  }
+]

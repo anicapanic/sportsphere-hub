@@ -1,0 +1,35 @@
+[
+  {
+    "_id": { "$oid": "6a653904204fb2a79de7b9dd" },
+    "naziv": "Letnja akcija",
+    "objekat": { "$oid": "6a6518bf614cc13e34b84f18" },
+    "sport": "Rukomet",
+    "tipPopusta": "fiksni",
+    "vrednostPopusta": 100,
+    "periodOd": "2026-07-27",
+    "periodDo": "2026-07-31",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a654054204fb2a79de7bbb4" },
+    "naziv": "Nocno plivanje",
+    "objekat": { "$oid": "6a636af120a8577f71e1733c" },
+    "sport": "Plivanje",
+    "tipPopusta": "procenat",
+    "vrednostPopusta": 40,
+    "periodOd": "2026-07-28",
+    "periodDo": "2026-07-31",
+    "__v": 0
+  },
+  {
+    "_id": { "$oid": "6a656f2f57ea3e7380f19f83" },
+    "naziv": "Za seniore",
+    "objekat": { "$oid": "6a65231419460211de89dd0b" },
+    "sport": "Kosarka",
+    "tipPopusta": "procenat",
+    "vrednostPopusta": 23,
+    "periodOd": "2026-07-28",
+    "periodDo": "2026-07-29",
+    "__v": 0
+  }
+]
