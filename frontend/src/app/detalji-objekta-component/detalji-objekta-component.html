@@ -1,0 +1,99 @@
+<header>
+    <h1>Sportski Centar - Detalji</h1>
+    @if(jeSportista){
+        <button (click)="izlogujSe()">Izloguj se</button>
+    }
+    <button (click)="nazad()">Nazad</button>
+</header>
+
+<main>
+    @if(objekat){
+        <h2>{{objekat.naziv}}</h2>
+        <p>Grad: {{objekat.grad}}</p>
+        <p>Adresa: {{objekat.adresa}}</p>
+        <p>Radno vreme: {{objekat.radnoVreme}}</p>
+        <p>Cena po satu: {{objekat.cenaPoSatu}}</p>
+        <p>Lajkovi: {{objekat.lajkovi}}</p>
+        <p>Dislajkovi: {{objekat.dislajkovi}}</p>
+        @if(jeSportista){
+            <p>{{objekat.opis}}</p>
+        }
+        <hr>
+
+        <h3>Tereni i hale unutar objekta:</h3>
+        @for(teren of objekat.tereni; track $index){
+            <div class="tereniObjekta">
+                <h4>{{teren.naziv}}</h4>
+                <p>Tip: {{teren.tip}}</p>
+                <p>Kapacitet: {{teren.kapacitet}}</p>
+                <p>Oprema: {{teren.opisOpreme}}</p>
+            </div>
+        }
+
+        <h3>Slike:</h3>
+        @for(slika of objekat.slike; track $index){
+            <img [src]="'http://localhost:4000/slike/' + slika" width="150" class="slikaObjekta">
+        }
+        @if(jeSportista){
+            <hr>
+        }
+    }
+    @else{
+        <p>Ucitavanje...</p>
+    }
+    <hr class="horizontalnaLinija">
+    @if(objekat.tereni && objekat.tereni.length>0){
+        <h3>Interaktivni kalendar</h3>
+        <div class="interaktivniKalendar-tereni">
+            <button (click)="prethodniTeren()">&larr; Prethodni teren</button>
+            <strong>{{aktivniTeren?.naziv}} ({{aktivniTeren?.tip}})</strong>
+            <button (click)="sledeciTeren()">Sledeci teren &rarr;</button>
+        </div>
+        <div class="interaktivniKalendar-nedelje">
+            <button (click)="prethodnaNedelja()">&laquo; Prethodna nedelja</button>
+            {{daniNedelje[0] | date:'dd.MM.yyyy'}} - {{daniNedelje[6] | date:'dd.MM.yyyy'}}
+            <button (click)="sledecaNedelja()">Sledeca nedelja &raquo;</button>
+        </div>
+        <table class="tabelaZaVidecemoSta">
+            <thead>
+                <tr>
+                    <th>Vreme</th>
+                    @for(dan of daniNedelje; track $index){
+                        <th>{{dan | date:'EEE dd.MM.'}}</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for(sat of satiUDanu; track $index){
+                    <tr>
+                        <td>{{sat}}</td>
+                        @for(dan of daniNedelje; track $index){
+                            <td [style.background-color]="jeZauzet(dan, sat) ? '#f5a3a3' : '#c7f0c2'">
+                                {{jeZauzet(dan, sat)?'Zauzeto':'Slobodno'}}
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <hr>
+        <h3>Rezervacija termina</h3>
+        <div class="rezervacijaTerminaForma">
+            Datum: <input type="date" [(ngModel)]="noviDatum"><br>
+            Vreme od: <input type="time" [(ngModel)]="noviVremeOd"><br>
+            Vreme do: <input type="time" [(ngModel)]="noviVremeDo"><br>
+            <button (click)="napraviRezervaciju()">Rezervisi termin</button>
+        </div>
+        @if(porukaGreske){
+            <p>{{porukaGreske}}</p>
+        }
+        @if(porukaUspeha){
+            <p>{{porukaUspeha}}</p>
+        }
+
+    }
+</main>
+
+<footer>
+    <p>&copy; 2026 PIA PROJ</p>
+</footer>

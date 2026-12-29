@@ -1,0 +1,509 @@
+<div style="display: flex; flex-direction: column; min-height: 100vh;">
+
+<header>
+    <h1>Profil zaposlenog</h1>
+    <button (click)="izlogujSe()">Izloguj se</button>
+    <button (click)="nazad()">Nazad</button>
+    <hr>
+    <nav>
+        <button (click)="promeniTab('profil')">Profil</button>
+        <button (click)="promeniTab('dodavanjeIAzuriranjeObjekata')">Dodavanje i azuriranje objekata</button>
+        <button (click)="promeniTab('rezervacijeITreninzi')">Rezervacije i treninzi</button>
+        <button (click)="promeniTab('promocijeIOprema')">Promocije i oprema</button>
+        <button (click)="promeniTab('interaktiviKalendar')">Interaktivni kalendar</button>
+        <button (click)="promeniTab('izvestaji')">Izvestaji</button>
+    </nav>
+</header>
+
+<main>
+    @if(trenutniTab==='profil'){
+        <section>
+        <h2>Moji podaci:</h2>
+        <div class="mojiPodaci">
+            Korisnicko ime: {{ulogovan.korisnickoIme}}<br>
+            Ime i prezime: {{ulogovan.ime}}  {{ulogovan.prezime}}<br>
+            Mejl: {{ulogovan.mejl}}<br>
+            Profilna slika: <img [src]="putanjaSlike()" width="120" alt="Profilna slika" style="border: 1px solid #ccc;"><br>
+        </div>
+        <hr>
+        <h3>Azuriranje licnih podataka:</h3>
+        <div class="azuriranjeLicnihPodataka">
+            Novo ime: <input type="text" [(ngModel)]="novoIme"><br>
+            Novo prezime: <input type="text" [(ngModel)]="novoPrezime"><br>
+            Novi mejl: <input type="text" [(ngModel)]="noviMejl"><br>
+            Nova profilna slika: <input type="file" (change)="promeniSliku($event)"> <br>
+            <button (click)="sacuvajIzmene()">Sacuvaj sve izmene</button>
+        </div>
+        <hr>
+        <h2>Pregled objekta</h2>
+        <table class="pregledObjektaTabela">
+            <thead>
+                <tr>
+                    <th>Naziv objekta</th>
+                    <th>Grad</th>
+                    <th>Sportovi</th>
+                    <th>Tereni/hale/dvorane</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(obj of mojiObjekti; track obj._id){
+                    <tr class="row">
+                        <td>{{obj.naziv}}</td>
+                        <td>{{obj.grad}}</td>
+                        <td>{{obj.sportovi.join(', ')}}</td>
+                        <td>
+                            @for(t of tereniZaPrikaz(obj); track t._id){
+                                Naziv: {{t.naziv}}<br>
+                                Tip: {{t.tip}} <br>
+                                Kapacitet: {{t.kapacitet}}<br>
+                                Opis opreme: {{t.opisOpreme}}
+                                <hr>
+                            }
+                        </td>
+                    </tr>
+                }
+                
+            </tbody>
+        </table>
+    </section>
+    }
+    @if(trenutniTab==='dodavanjeIAzuriranjeObjekata'){
+        <section>
+            Dodaj novi ili azuriraj postojeci objekat: 
+            <label><input type="radio" name="newObj" [value]="true" [(ngModel)]="isNew"> Dodaj novi</label>
+            <label><input type="radio" name="newObj" [value]="false" [(ngModel)]="isNew"> Azuriraj postojeci</label>
+            @if(isNew){
+                <h2>Dodaj novi objekat:</h2>
+                Naziv objekta: <input type="text" [(ngModel)]="nazivNoviObjekat"><br>
+                Grad: <input type="text" [(ngModel)]="gradNoviObjekat"><br>
+                Adresa: <input type="text" [(ngModel)]="adresaNoviObjekat"><br>
+                PIB: <input type="number" [(ngModel)]="pibNoviObjekat"><br>
+                Opis: <input type="text" [(ngModel)]="opisNoviObjekat"><br>
+                Cena rezervacije po satu: <input type="text" min="0" [(ngModel)]="cenaNoviObjekat"><br>
+                Radno vreme: <br>
+                Od: <input type="time" [(ngModel)]="radnoVremeNoviObjekatOd"><br>
+                Do: <input type="time" [(ngModel)]="radnoVremeNoviObjekatDo"><br>
+                Broj dozvoljenih nepojavljivanja: <input type="number" [(ngModel)]="brojDozvoljenihNepojavljivanjaNoviObjekat"><br>
+                Sportovi: <select multiple [(ngModel)]="sportoviNoviObjekat">
+                    @for(s of sviSportovi; track $index){
+                        <option [value]="s">{{s}}</option>
+                    }
+                </select><br>
+                Slike: <input type="file" (change)="slikaObjekta($event)" accept="image/*"><br>
+                Teren/hala/dvorana:<br>
+                <ul>
+                    <li>Naziv: <input type="text" [(ngModel)]="noviTeren.naziv"></li>
+                    <li>
+                        <select [(ngModel)]="noviTeren.tip">
+                            <option value="otvoreni">Otvoreni</option>
+                            <option value="zatvoreni">Zatvoreni</option>
+                            <option value="dvorana">Dvorana</option>
+                        </select>
+                    </li>
+                    <li>Kapacitet: <input type="number" [(ngModel)]="noviTeren.kapacitet"></li>
+                    <li>Opis opreme: <input type="text" [(ngModel)]="noviTeren.opisOpreme"></li>
+                </ul><br>
+                Da li radite u ovom objektu? <input type="checkbox" [(ngModel)]="isForMe"><br>
+                <button (click)="dodajNoviObjekat()"><b>Dodaj novi objekat</b></button><br>
+                <hr>
+                <h3>Ucitaj podatke iz JSON fajla (opciono):</h3>
+                JSON fajl: <input type="file" accept=".json,application/json" (change)="ucitajObjekatIzJson($event)"><br>
+                @if(jsonUcitan){
+                    <p style="color: green;">✓ Podaci iz JSON fajla su ucitani ({{nazivNoviObjekat}}). Dodajte sliku objekta i sacuvajte.</p>
+                }
+                <small>
+                    JSON treba da sadrzi: naziv, grad, adresa, pib, opis, cenaPoSatu, radnoVremeOd, radnoVremeDo,
+                    brojNepojavljivanja, sportovi (niz stringova) i tereni (niz objekata sa naziv, tip, kapacitet, opisOpreme).
+                </small>
+                <hr>
+                <hr>
+            }@else{
+                <h2>Azuriraj postojeci objekat</h2>
+                <p>Izaberite objekat:</p>
+                @for(obj of mojiObjekti; track obj._id){
+                    <label>
+                        <input type="radio" name="obj"
+                        (click)="izaberiObjekatZaAzuriranje(obj)">
+                        {{obj.naziv}}, {{obj.grad}}
+                    </label><br>
+                }
+                <hr>
+                @if(izabraniObjekatZaAzuriranje){
+                    <h3>Osnovni podaci:</h3>
+                    Naziv: {{izabraniObjekatZaAzuriranje.naziv}}<br>
+                    Grad: {{izabraniObjekatZaAzuriranje.grad}}<br>
+                    Adresa: {{izabraniObjekatZaAzuriranje.adresa}}<br>
+                    Opis: {{izabraniObjekatZaAzuriranje.opis}}<br>
+                    Cena po satu: {{izabraniObjekatZaAzuriranje.cenaPoSatu}}<br>
+                    Radno vreme: {{izabraniObjekatZaAzuriranje.radnoVreme}}<br>
+                    Tereni: 
+                    @for(t of izabraniObjekatZaAzuriranje.tereni; track $index){
+                        <ul>
+                            Naziv: {{t.naziv}}<br>
+                            Tip: {{t.tip}}<br>
+                            Kapacitet: {{t.kapacitet}}<br>
+                            Opis opreme: {{t.opisOpreme}}<br>
+                        </ul>
+                        
+                    }
+                    @for(slika of izabraniObjekatZaAzuriranje.slike; track $index){
+                        <img [src]="'http://localhost:4000/slike/'+slika"width="100">}<br>
+                    <hr>
+                    <h3>Dodaj novi teren u objekat:</h3>
+                    Naziv: <input [(ngModel)]="noviTerenAzuriranje.naziv"><br>
+                    Tip: <select [(ngModel)]="noviTerenAzuriranje.tip">
+                        <option value="otvoreni">Otvoreni</option>
+                        <option value="zatvoreni">Zatvoreni</option>
+                        <option value="dvorana">Dvorana</option>
+                    </select><br>
+                    Kapacitet: <input [(ngModel)]="noviTerenAzuriranje.kapacitet"><br>
+                    Opis opreme: <input maxlength="300" [(ngModel)]="noviTerenAzuriranje.opisOpreme"><br>
+                    <button (click)="dodajTerenUAzuriranje()">Dodaj teren</button><br>
+                    <h3>Dodaj sliku za objekat:</h3>
+                    Slika: <input type="file" accept="image/*" (change)="slikaZaAzuriranje($event)"><br>
+                    <br>
+                    <button (click)="sacuvajAzuriranje()">Sacuvaj izmene</button>
+                }
+            }
+            
+
+        </section>
+    }
+    @if(trenutniTab==='rezervacijeITreninzi'){
+        <section style="padding: 15px;">
+            <p>Izaberite objekat koji zelite da pregledate:</p>
+                @for(obj of mojiObjekti; track obj._id){
+                    <label>
+                        <input type="radio" name="obj"
+                        (click)="izaberiObjekatZaPregled(obj)">
+                        {{obj.naziv}}, {{obj.grad}}
+                    </label><br>
+                }
+                <hr>
+        @if(izabranObjekatZaPregled){
+            <h2>Rezervacije:</h2>
+            <table class="rezervacijeITreninziTabela">
+                <thead>
+                    <tr class="bojaReda">
+                        <th>Sportista</th>
+                        <th>Teren</th>
+                        <th>Sport</th>
+                        <th>Datum</th>
+                        <th>Termin</th>
+                        <th>Status</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(r of rezervacijeObjekta; track r._id){
+                        <tr>
+                            <td>{{imeSportisteRezervacija(r)}}</td>
+                            <td>{{nazivTerena(r.terenId)}}</td>
+                            <td>{{r.sport}}</td>
+                            <td>{{r.datum}}</td>
+                            <td>{{r.vremeOd}} - {{r.vremeDo}}</td>
+                            <td>{{r.status}}</td>
+                            <td>
+                                @if(moguceOznacitiDolazak(r.datum, r.vremeOd, r.status)){
+                                    <button (click)="potvrdiRezervaciju(r._id!)">Potvrdi</button>
+                                    <button (click)="otkaziRezervaciju(r._id!)">Otkazi</button>
+                                }
+                            </td>
+                        </tr>
+                    }@empty{
+                        <tr><td colspan="7">Nema rezervacija za ovaj objekat</td></tr>
+                    }
+                </tbody>
+            </table>
+            <h2>Individualni treninzi</h2>
+            <table class="rezervacijeITreninziTabela">
+                <thead>
+                    <tr class="bojaReda">
+                        <th>Sportista</th>
+                        <th>Trener</th>
+                        <th>Datum</th>
+                        <th>Termin</th>
+                        <th>Status</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(t of treninziObjekta; track t._id){
+                        <tr>
+                            <td>{{imeSportisteTrening(t)}}</td>
+                            <td>{{imeTrenera(t)}}</td>
+                            <td>{{t.datum}}</td>
+                            <td>{{t.vremeOd}} - {{t.vremeDo}}</td>
+                            <td>{{t.status}}</td>
+                            <td>
+                                @if(moguceOznacitiDolazak(t.datum, t.vremeOd, t.status)){
+                                    <button (click)="potvrdiTrening(t._id!)">Potvrdi</button>
+                                    <button (click)="otkaziTrening(t._id!)">Otkazi</button>
+                                }
+                            </td>
+                        </tr>
+                    }@empty{
+                        <tr><td colspan="6">Nema zakazanih treninga za ovaj objekat</td></tr>
+                    }
+                </tbody>
+            </table>
+            <hr>
+        }
+        </section>
+    }
+    @if(trenutniTab==='promocijeIOprema'){
+        <section style="padding: 15px">
+            <h2>Promocije za objekat:</h2>
+            Objekat:
+            <select (change)="izaberiObjekatZaPromocije($any($event.target).value)" style="min-width: 200px;">
+                @for(obj of mojiObjekti; track obj._id){
+                    <option [value]="obj._id">{{obj.naziv}}, {{obj.grad}}</option>
+                }
+            </select><br><br>
+            @if(objekatZaPromocije){
+                <table class="tabelaPromocija">
+                    <thead>
+                        <tr>
+                            <th>Naziv</th>
+                            <th>Sport</th>
+                            <th>Popust</th>
+                            <th>Period</th>
+                            <th>Akcija</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(p of promocijeObjekta; track p._id){
+                            <tr>
+                                <td>{{p.naziv}}</td>
+                                <td>{{p.sport}}</td>
+                                <td>{{ p.vrednostPopusta + (p.tipPopusta === 'procenat' ? '%' : ' din') }}</td>
+                                <td>{{p.periodOd}} - {{p.periodDo}}</td>
+                                <td>
+                                    <button (click)="izaberiPromocijuZaIzmenu(p)">Izmeni</button>
+                                </td>
+                            </tr>
+                        }@empty{
+                            <tr><td colspan="5">Nema promocija za ovaj objekat</td></tr>
+                        }
+                    </tbody>
+                </table>
+                <hr>
+                @if(izabranaPromocijaZaIzmenu){
+                    <h3>Izmena promocije:</h3>
+                    Naziv: <input type="text" [(ngModel)]="izabranaPromocijaZaIzmenu.naziv"><br>
+                    Sport: 
+                    <select [(ngModel)]="izabranaPromocijaZaIzmenu.sport">
+                        @for(s of sviSportovi; track $index){
+                            <option [value]="s">{{s}}</option>
+                        }
+                    </select><br>
+                    Tip popusta:
+                    <select [(ngModel)]="izabranaPromocijaZaIzmenu.tipPopusta">
+                        <option value="procenat">Procenat</option>
+                        <option value="fiksni">Fiksni iznos</option>
+                    </select><br>
+                    Vrednost popusta: <input type="number" [(ngModel)]="izabranaPromocijaZaIzmenu.vrednostPopusta"><br>
+                    Period od: <input type="date" [(ngModel)]="izabranaPromocijaZaIzmenu.periodOd"><br>
+                    Period do: <input type="date" [(ngModel)]="izabranaPromocijaZaIzmenu.periodDo"><br>
+                    <button (click)="sacuvajIzmenuPromocije()">Sacuvaj izmene</button>
+                    <button (click)="izabranaPromocijaZaIzmenu=null">Otkazi</button>
+                    <hr>
+                }
+                <h3>Kreiraj novu promociju</h3>
+                Naziv: <input type="text" [(ngModel)]="novaPromocijaNaziv"><br>
+                Sport:<select [(ngModel)]="novaPromocijaSport">
+                    @for(s of sviSportovi; track $index){
+                        <option [value]="s">{{s}}</option>
+                    }
+                </select><br>
+                Tip popusta:
+                <select [(ngModel)]="novaPromocijaTip">
+                    <option value="procenat">Procenat</option>
+                    <option value="fiksni">Fiksni iznos</option>
+                </select><br>
+                Vrednost popusta: <input type="number" [(ngModel)]="novaPromocijaVrednost"><br>
+                Period od: <input type="date" [(ngModel)]="novaPromocijaPeriodOd"><br>
+                Period Do: <input type="date" [(ngModel)]="novaPromocijaPeriodDo"><br>
+                <button (click)="dodajPromociju()">Kreiraj promociju</button>
+            }
+            <hr>
+            <h2>Katalog opreme</h2>
+            <table class="tabelaPromocija">
+                <thead>
+                    <tr>
+                        <th>Naziv</th>
+                        <th>Sport</th>
+                        <th>Cena</th>
+                        <th>Zalihe</th>
+                        <th>Akcija</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(oprema of katalogOpreme; track oprema._id){
+                        <tr>
+                            <td>{{oprema.naziv}}</td>
+                            <td>{{oprema.sport}}</td>
+                            <td>{{oprema.cena}}
+                                <input type="number" [(ngModel)]="oprema.cena" style="width: 80px;">
+                            </td>
+                            <td>{{oprema.zalihe}} 
+                                <input type="number" [(ngModel)]="oprema.zalihe" style="width: 80px;">
+                            </td>
+                            <td>
+                                <button (click)="azurirajOpremu(oprema)">Sacuvaj izmene</button>
+                            </td>
+                        </tr>
+                    }@empty{
+                        <tr><td colspan="5">Nema opreme u katalogu</td></tr>
+                    }
+                </tbody>
+            </table>
+            <hr>
+            <h3>Dodaj novu opremu u katalog:</h3>
+            Naziv: <input type="text" [(ngModel)]="novaOpremaNaziv"><br>
+            Sport: 
+            <select [(ngModel)]="novaOpremaSport">
+                @for(s of sviSportovi; track $index){
+                    <option [value]="s">{{s}}</option>
+                }
+            </select><br>
+            Cena: <input type="number" [(ngModel)]="novaOpremaCena"><br>
+            Zalihe: <input type="number" [(ngModel)]="novaOpremaZalihe"><br>
+            Slika: <input type="file" accept="image/*" (change)="slikaZaNovuOpremu($event)"><br>
+            <button (click)="dodajOpremu()"><b>Dodaj opremu</b></button><br>
+            <hr>
+            <h2>Porudzbine</h2>
+            <table class="tabelaPromocija">
+                <thead>
+                    <th>Sportista</th>
+                    <th>Datum</th>
+                    <th>Stavke</th>
+                    <th>Ukupna cena</th>
+                    <th>Status</th>
+                    <th>Akcija</th>
+                </thead>
+                <tbody>
+                    @for(p of svePorudzbine; track p._id){
+                        <tr>
+                            <td>{{p.sportista}}</td>
+                            <td>{{p.datum}}</td>
+                            <td>
+                                @for(s of p.stavke; track $index){
+                                    {{nazivStavkeIzPorudzbine(s)}} ({{s.kolicina}})<br>
+                                }
+                            </td>
+                            <td>{{p.ukupnaCena}} din</td>
+                            <td>{{p.status}}</td>
+                            <td>
+                                @if(p.status==='naruceno'){
+                                    <button (click)="azurirajStatusPorudzbine(p._id!, 'prihvaceno')">Prihvati</button>
+                                    <button (click)="azurirajStatusPorudzbine(p._id!, 'otkazano')">Otkazi</button>
+                                }
+                                @if(p.status==='prihvaceno'){
+                                    <button (click)="azurirajStatusPorudzbine(p._id!, 'preuzeto')">Oznaci kao preuzeto</button>
+                                    <button (click)="azurirajStatusPorudzbine(p._id!, 'otkazano')">Otkazi</button>
+                                }
+                            </td>
+                        </tr>
+                    }@empty{
+                        <tr><td colspan="6">Nema porudzbina</td></tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+    }
+    @if(trenutniTab==='interaktiviKalendar'){
+        <section>
+            <h2>Interaktivni kalendar</h2>
+            Objekat:
+            <select (change)="izaberiObjekatZaKalendar($any($event.target).value)">
+                @for(obj of mojiObjekti; track obj._id){
+                    <option [value]="obj._id">{{obj.naziv}}, {{obj.grad}}</option>
+                }
+            </select><br><br>
+            @if(mojObjekatZaKalendar){
+                Prikazi:
+                <label><input type="radio" name="prikaziTip" [checked]="prikazTipKalendar==='rezervacije'"
+                    (click)="promeniPrikazTipKalendar('rezervacije')">Rezervacije</label>
+                <label><input type="radio" name="prikaziTip" [checked]="prikazTipKalendar==='treninzi'"
+                    (click)="promeniPrikazTipKalendar('treninzi')">Treninzi</label>
+                <br><br>
+                @if(prikazTipKalendar==='rezervacije'){
+                    Teren/hala/dvorana: 
+                    <select [(ngModel)]="kalendarTerenId">
+                        @for(t of mojObjekatZaKalendar.tereni; track t._id){
+                            <option [value]="t._id">{{t.naziv}}</option>
+                        }
+                    </select><br><br>
+                }@else{
+                    Trener:
+                    <select [(ngModel)]="kalendarTrenerId" style="min-width: 200px;">
+                        @for(tr of treneriZaKalendar; track tr._id){
+                            <option [value]="tr._id">{{tr.ime}} {{tr.prezime}}</option>
+                        }
+                    </select><br><br>
+                }
+                @if((prikazTipKalendar==='rezervacije' && kalendarTerenId) || (prikazTipKalendar==='treninzi' && kalendarTrenerId)){
+                    <button (click)="prethodnaNedelja()">&lt; Prethodna nedelja</button>
+                    {{formatDatum(kalendarPocetakNedelje)}} - {{formatDatum(krajNedelje())}}
+                    <button (click)="sledecaNedelja()">Sledeca nedelja &gt;</button>
+                    <table class="tabelaKalendar">
+                        <thead>
+                            <tr>
+                                <th>Vreme</th>
+                                @for(dan of kalendarDani; track $index){
+                                    <th>{{dan.naziv}}<br>{{dan.datum}}</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(sat of kalendarSati; track $index){
+                                <tr>
+                                    <td>{{sat}}:00</td>
+                                    @for(dan of kalendarDani; track $index){
+                                        <td [style.background-color]="bojaCelije(dan.datum, sat)">
+                                            {{sadrzajCelije(dan.datum, sat)}}
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <p class="kalendar-legenda">
+                        <span class="status-slobodno">Slobodno</span>
+                        <span class="status-rezervisano">Rezervisano</span>
+                        <span class="status-trening">Trening</span>
+                    </p>
+
+                }
+            }
+        </section>
+    }
+    @if(trenutniTab==='izvestaji'){
+        <section>
+            <h2>Izvestaji</h2>
+
+            <h3>Izvestaj o popunjenosti terena</h3>
+            Objekat:
+            <select [(ngModel)]="izvestajObjekatId">
+                <option value="">-- izaberite objekat --</option>
+                @for(obj of mojiObjekti; track obj._id){
+                    <option [value]="obj._id">{{obj.naziv}}, {{obj.grad}}</option>
+                }
+            </select><br>
+            Mesec: <input type="month" [(ngModel)]="izvestajMesec"><br><br>
+            <button (click)="preuzmiPopunjenostTerena()">Preuzmi PDF izvestaj o popunjenosti terena</button>
+
+            <hr>
+
+            <h3>Izvestaj o prometu opreme</h3>
+            Mesec: <input type="month" [(ngModel)]="izvestajMesec"><br><br>
+            <button (click)="preuzmiPrometOpreme()">Preuzmi PDF izvestaj o prometu opreme</button>
+        </section>
+    }
+</main>
+
+<footer style="text-align: center; padding: 15px; background-color: #cce8ec;">
+    <p>-2026 PIA PROJ-</p>
+</footer>
+</div>

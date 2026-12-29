@@ -1,0 +1,152 @@
+<header>
+    <h1>SportSphere Hub</h1>
+</header>
+<hr>
+<div>
+
+    @if(!isAdminRuta){
+        <div>
+            <p><strong>Ukupan broj aktivnih sportskih objekata:</strong>{{ukupanBrojObjekata}}</p>
+            <h3>TOP 3 najbolje ocenjena objekata</h3>
+            @for(obj of top3Objekti; track $index){
+                <div>
+                    {{obj.naziv}} - {{obj.grad}} - Lajkovi: {{obj.lajkovi}}
+                </div>
+            }
+            <hr>
+            <h3>Pretraga objekata</h3>
+            Naziv objekta: <input type="text" [(ngModel)]="filterNazivObjekta"><br>
+            Grad:<br>
+            <select multiple [(ngModel)]="filterGradovi">
+                @for(g of aktivniGradovi; track $index){
+                    <option [value]="g">{{g}}</option>
+                }
+            </select><br>
+            Sporsta disciplina:<br>
+            <select [(ngModel)]="filterSport">
+                <option value="">Svi sportovi</option>
+                @for(s of sportovi; track $index){
+                    <option [value]="s">{{s}}</option>
+                }
+            </select><br>
+            Tip terena:<br>
+            <select [(ngModel)]="filterTeren">
+                <option value="">Svi tipovi</option>
+                <option value="otvoreni">Otvoreni</option>
+                <option value="zatvoreni">Zatvoreni</option>
+            </select><br>
+            <button (click)="pretraziObjekte()">Pretrazi objekte</button><br>
+            <hr>
+
+            @if(prikaziTabelu){
+                <h3>Rezultati pretrage</h3>
+                @if(rezultatiPretrage.length>0){
+                    <table border="1">
+                        <thead>
+                            <tr>
+                                <th>Naziv</th>
+                                <th>Grad</th>
+                                <th>Sportovi</th>
+                                <th>Akcija</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(obj of rezultatiPretrage; track $index){
+                                <tr>
+                                    <td>{{obj.naziv}}</td>
+                                    <td>{{obj.grad}}</td>
+                                    <td>{{obj.sportovi? obj.sportovi.join(', '):''}}</td>
+                                    <td><button (click)="pogledajDetalje(obj._id)">Detalji</button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                @else{
+                    <p>Nema objekata koji ispunjavaju uslove pretrage</p>
+                }
+            }
+        </div>
+        <hr>
+    <h3>Registracija</h3>
+    <p>
+    Tip korisnika: <select [(ngModel)]="regTip">
+        <option value="sportista">Sportista</option>
+        <option value="zaposleni">Zaposleni</option>
+    </select><br>
+    Ime: <input type="text" [(ngModel)]="regIme"><br>
+    Prezime: <input type="text" [(ngModel)]="regPrezime"><br>
+    Korisnicko ime: <input type="text" [(ngModel)]="regKorisnickoIme"
+    (blur)="proveriKorisnickoIme()"><br>
+    Lozinka: <input type="text" [(ngModel)]="regLozinka"><br>
+    E-mail: <input type="text" [(ngModel)]="regMejl"><br>
+    Kontakt telefon: <input type="text" [(ngModel)]="regTelefon"><br>
+    Maticni broj(8 cifara):<input type="text" [(ngModel)]="regMaticniBroj"><br>
+    @if(regTip==="sportista"){
+        Izaberite najvise 5 sportova:<br>
+        <select multiple [(ngModel)]="izabraniSportovi">
+            @for(s of sportovi; track $index){
+                <option [value]="s">{{s}}</option>
+            }
+        </select><br>
+    }
+    @if(regTip==="zaposleni"){
+        Naziv sportskog objekta:<input type="text" [(ngModel)]="regNazivObjekta"><br>
+        Grad:<input type="text" [(ngModel)]="regGrad"><br>
+        Adresa:<input type="text" [(ngModel)]="regAdresaSedista"><br>
+        PIB(9 cifara):<input type="text" [(ngModel)]="regPib"><br>
+
+    }
+    
+    Profilna slika: <input type="file" (change)="selektovanFajl($event)" accept="image/*"><br>
+    <button (click)="registrujSe()">Registruj se</button><br><br>
+    </p>
+    @if(regPorukaGreske){
+        <div style="color: red;">{{regPorukaGreske}}</div>
+    }
+    @if(regPorukaUspeha){
+        <div style="color: green;">{{regPorukaUspeha}}</div>
+    }
+
+        
+    }
+
+
+    <div style="max-width: 600px;">
+    <h2>{{isAdminRuta? 'Administrator - Prijava':'SportSphere Hub - Prijava'}}</h2>
+    <form (ngSubmit)="prijavaKorisnika()">
+        <div>
+            <label>Korisnicko ime:</label>
+            <input type="text" [(ngModel)]="korisnickoIme" name="korisnickoIme">
+        </div>
+
+        <div>
+            <label>Lozinka:</label>
+            <input type="password" [(ngModel)]="lozinka" name="lozinka">
+        </div>
+
+        <button type="submit">Prijavi se</button>
+
+        <div>{{porukaGreske}}</div>
+
+        @if(!isAdminRuta){
+            <div>
+                <a routerLink="/zaboravljenaLozinka">Zaboravili ste lozinku?</a>
+            </div>
+        }
+    </form>
+
+    
+    </div>
+
+</div>
+<footer>
+    <p>&copy; 2026 PIA PROJ</p>
+</footer>
+
+
+
+
+
+
+

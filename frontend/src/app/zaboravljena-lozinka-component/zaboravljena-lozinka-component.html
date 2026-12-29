@@ -1,0 +1,20 @@
+<i><b>Unesite ime ili adresu za slanje linka:</b></i><br>
+<p>
+    
+    <span><input type="text" [(ngModel)]="unetPodatak"><br/></span>
+    <button (click)="posaljiZahtev()">Generisi link</button>
+</p>
+<br>
+@if(porukaGreske){
+    <div style="color: red;">{{porukaGreske}}</div>
+}
+@if(porukaUspeha){
+    <div style="color: green;">{{porukaUspeha}}</div>
+}
+@if(generisaniLink){
+    <div style="color: mediumaquamarine;">
+        <a [href]="generisaniLink">{{generisaniLink}}</a>
+    </div>
+}
+
+

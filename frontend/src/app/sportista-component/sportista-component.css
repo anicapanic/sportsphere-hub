@@ -1,0 +1,84 @@
+.zakaziIndividualniTrening{
+    padding: 10px; 
+    border: 1px dashed #bec0fe; 
+    margin-bottom: 20px;
+}
+.pregledTrenera{
+    margin-bottom: 20px; 
+    padding: 10px; 
+    background-color: rgba(250, 250, 225, 0.804); 
+    border: 1px solid #ddd
+}
+.izabraniTrenerZakazivanjeTermina{
+    padding: 10px; 
+    border: 1px dashed #bec0fe;
+}
+.tabelaOpreme{
+    border-left: 1px solid #000000 !important;   
+    border-right: 1px solid #000000 !important;  
+    padding: 8px !important;
+    border: 1px;
+}
+
+.tabelaOpreme th, .tabelaOpreme td,
+.korpa th, .korpa td,
+.mojePorudzbine th, .mojePorudzbine td {
+    border-left: 1px solid #333333 !important;  
+    border-right: 1px solid #333333 !important; 
+    
+    border-top: 1px solid #333333 !important;
+    border-bottom: 1px solid #333333 !important;
+    
+    padding: 10px !important;
+}
+
+.korpa{
+    border-left-color: blue;
+    border-right-color: pink;
+    padding: 20px;
+    border: 2px solid navy;
+}
+.mojePorudzbine{
+    border: 1px;
+}
+.horizontalnaLinija{
+    border: 1px dashed #ccc;
+}
+.naslovMojiOglasi{
+    margin-top: 30px; 
+    color: #333; 
+    border-bottom: 2px solid #f44336; 
+    padding-bottom: 5px;
+}
+.oglasiDiv1{
+    background-color: #ffffff; 
+    border: 1px solid #e0e0e0; 
+    border-radius: 8px; 
+    padding: 20px; 
+    margin-bottom: 25px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    transition: transform 0.2s;
+}
+.oglasiDiv2{
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+.dugmeZatvoriOglas{
+    background-color: #f44336; 
+    color: white; 
+    border: none; 
+    padding: 6px 12px; 
+    cursor: pointer; 
+    border-radius: 3px;
+}
+.mojOglasNaslov{
+    background-color: antiquewhite;
+}
+.pretragaObjekata{
+    padding: 10px;
+    border: 1px dashed #bec0fe;
+}
+.rezultatiPretrageObjekata{
+    border:#a4f065 1px
+}

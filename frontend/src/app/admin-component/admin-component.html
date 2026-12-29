@@ -1,0 +1,161 @@
+<div style="display: flex; flex-direction: column; min-height: 100vh;">
+
+
+
+
+<header>
+    <h1>Administratorska stranica</h1>
+    <button (click)="izlogujSe()">Izloguj se</button>
+    <button (click)="nazad()">Nazad</button>
+    <hr>
+    <nav>
+        <button (click)="promeniTab('korisnici')">Upravljanje korisnicima</button>
+        <button (click)="promeniTab('zahtevi')">Zahtevi za registraciju</button>
+        <button (click)="promeniTab('objekti')">Odobravanje objekata</button>
+    </nav>
+</header>
+
+<main style="flex: 1; padding: 20px;">
+    @if(trenutniTab==='korisnici'){
+        <section>
+            <h2>Registrovani korisnici:</h2>
+            <div style="overflow-x: auto;">
+                <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="background-color: antiquewhite;">
+                        <th>Korisnicko ime</th>
+                        <th>Ime</th>
+                        <th>Prezime</th>
+                        <th>Mejl</th>
+                        <th>Tip korisnika</th>
+                        <th>Status</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(kor of sviKorisnici; track kor.korisnickoIme){
+                        <tr>
+                            <td>{{kor.korisnickoIme}}</td>
+                            <td>{{kor.ime}}</td>
+                            <td>{{kor.prezime}}</td>
+                            <td>{{kor.mejl}}</td>
+                            <td>{{kor.tip}}</td>
+                            <td>{{kor.status}}</td>
+                            <td>
+                                <button (click)="izaberiZaIzmenu(kor)">Izmeni</button>
+                                <button (click)="obrisiKorisnika(kor)">Obrisi korisnika</button>
+                            </td>
+                        </tr>
+                    }@empty{
+                        <tr>Nema registrovanih korisnika</tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+            
+            @if(selektovanKorisnik){
+                <div style="margin-top: 20px; padding: 15px; border: 1px dashed;">
+                    <h3>Izmena korisnika: {{selektovanKorisnik.korisnickoIme}}</h3>
+                    Novo ime: <input type="text" [(ngModel)]="novoIme"><br>
+                    Novo prezime: <input type="text" [(ngModel)]="novoPrezime"><br>
+                    Novi mejl: <input type="text" [(ngModel)]="noviMejl"><br>
+                    Novi telefon: <input type="text" [(ngModel)]="noviTelefon"><br>
+                    @if(selektovanKorisnik.tip==='zaposleni'){
+                        <p><i>Objekat(i): {{nazivObjekataKorisnika(selektovanKorisnik)}} (menja se u sekciji "Odobravanje objekata")</i></p>
+                    }<br>
+                    @if(selektovanKorisnik.tip==='sportista'){
+                        Sportovi: <input type="text" [(ngModel)]="noviSportovi"><br>
+                    }
+                    <br>
+                    <button (click)="sacuvajIzmenuKorisnika()">Sacuvaj izmene</button>
+                </div>
+            }
+        </section>
+    }
+    @if(trenutniTab==='zahtevi'){
+        <section>
+            <h2>Zahtevi za registraciju</h2>
+            <div style="overflow-x: auto;">
+                <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="background-color: bisque;">
+                            <th>Korisnicko ime</th>
+                            <th>Ime</th>
+                            <th>Prezime</th>
+                            <th>Mejl</th>
+                            <th>Telefon</th>
+                            <th>Tip</th>
+                            <th>Naziv objekta</th>
+                            <th>Akcije</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(zahtev of zahteviZaRegistraciju; track zahtev.korisnickoIme){
+                            <tr>
+                                    <td>{{zahtev.korisnickoIme}}</td>
+                                <td>{{zahtev.ime}}</td>
+                                <td>{{zahtev.prezime}}</td>
+                                <td>{{zahtev.mejl}}</td>
+                                <td>{{zahtev.telefon}}</td>
+                                <td>{{zahtev.tip}}</td>
+                                <td>{{ nazivObjekataKorisnika(zahtev) }}</td>
+                                <td>
+                                    <button (click)="odobriZahtev(zahtev)">Odobri</button>
+                                    <button (click)="odbijZahtev(zahtev)">Odbij</button>
+                                </td>
+                            </tr>
+                        }@empty{
+                            <tr colspan="8">Nema zahteva na cekanju</tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+    @if(trenutniTab==='objekti'){
+        <section>
+            <h2>Zahtevi za objekte</h2>
+            <div style="overflow-x: auto;">
+                <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="background-color: blanchedalmond;">
+                            <th>Naziv</th>
+                            <th>Grad</th>
+                            <th>Adresa</th>
+                            <th>Cena po satu</th>
+                            <th>Sportovi</th>
+                            <th>Status</th>
+                            <th>Akcija</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(obj of zahteviZaObjekte; track $index){
+                            <tr>
+                                <td>{{obj.naziv}}</td>
+                                <td>{{obj.grad}}</td>
+                                <td>{{obj.adresa}}</td>
+                                <td>{{obj.cenaPoSatu}}</td>
+                                <td>{{obj.sportovi.join(', ')}}</td>
+                                <td>{{obj.status}}</td>
+                                <td>
+                                    <button (click)="odobriObjekat(obj._id)">Odobri</button>
+                                    <button (click)="odbijObjekat(obj._id)">Odbij</button>
+                                </td>
+                            </tr>
+                        }@empty{
+                            <tr colspan="7">Nema zahteva za objekte</tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</main>
+
+<footer style="text-align: center; padding: 15px; background-color: #cce8ec;">
+    <p><i>-2026 PIA PROJ-</i></p>
+</footer>
+
+
+</div>

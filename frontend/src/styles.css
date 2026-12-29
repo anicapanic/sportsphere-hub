@@ -1,0 +1,58 @@
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    header, footer {
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+    }
+
+    nav button {
+        flex: 1 1 auto;
+        font-size: 0.85rem;
+        padding: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    input[type="month"],
+    select {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    select[multiple] {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+}

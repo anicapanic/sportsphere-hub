@@ -1,0 +1,27 @@
+.horizontalnaLinija{
+    border-color: brown 3px;
+}
+.tereniObjekta{
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0
+}
+.slikaObjekta{
+    max-width: 100%; 
+    height: auto; 
+    margin: 5px;
+}
+.interaktivniKalendar-tereni{
+    margin-bottom: 10px;
+}
+.interaktivniKalendar-nedelje{
+    margin-bottom: 10px;
+}
+.tabelaZaVidecemoSta{
+    border: 1px ;
+    border-collapse: collapse; 
+    text-align: center;
+}
+.rezervacijaTerminaForma{
+    padding: 10px;
+    border: 1px dashed #bec0fe
+}

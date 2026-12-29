@@ -1,0 +1,13 @@
+<h3>Postavljanje nove lozinke:</h3>
+<p>
+    Nova lozinka: <input type="password" [(ngModel)]="novaLozinka" [class.crveno]="greskaLozinka" (focus)="resetujGresku()"><br>
+    Potvrdite lozinku <input type="password" [(ngModel)]="novaLozinkaPotvrda"[class.crveno]="greskaLozinka" (focus)="resetujGresku()"><br>
+    <button (click)="promeniLozinku()">Sacuvaj lozinku</button>
+</p>
+<br>
+@if(porukaGreske){
+    <div style="color: red;">{{porukaGreske}}</div>
+}
+@if(porukaUspeha){
+    <div style="color: lightseagreen;">{{porukaUspeha}}</div>
+}
